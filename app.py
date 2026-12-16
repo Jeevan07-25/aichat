@@ -29,10 +29,7 @@ st.title("🤖 AI Chat Assistant")
 st.write("Welcome! Ask me anything.")
 
 # API key
-api_key = st.sidebar.text_input(
-    "OpenAI API Key",
-    type="password"
-)
+api_key = st.secrets.get("GROQ_API_KEY", "")
 
 # Display previous messages
 for message in st.session_state.messages:
